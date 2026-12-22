@@ -1,3 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Junior Front-End Interview — Latihan Bicara</title>
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FEInterview" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #78350f;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    h1, h2, h3, .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .app { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    header { height: 56px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px; flex-shrink: 0; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .tabs { display: flex; align-items: center; gap: 6px; }
+    .tab-btn { border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .btn-ghost { border: 1px solid var(--border); background: #f8fafc; color: #334155; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    .layout { flex: 1; min-height: 0; display: flex; max-width: 1280px; width: 100%; margin: 0 auto; }
+    aside { width: 300px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .section-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.02em; }
+    .scenario-list { display: flex; flex-direction: column; gap: 6px; }
+    .scenario-item { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; padding: 10px 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; transition: background 0.15s; }
+    .scenario-item:hover { background: #f1f5f9; }
+    .scenario-item.active { background: var(--primary-soft); border-color: #bfdbfe; }
+    .scenario-item strong { font-size: 13.5px; color: var(--text); }
+    .scenario-item.active strong { color: #1e3a8a; }
+    .scenario-item span { font-size: 12px; color: var(--muted); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 10px; }
+    .seg button { border: none; background: transparent; font-size: 12px; font-weight: 600; color: #475569; padding: 8px; border-radius: 7px; }
+    .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+    .note-box { font-size: 12px; color: #475569; line-height: 1.55; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
+
+    .stage { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+    .subbar { min-height: 54px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .subbar h1 { font-size: 14px; font-weight: 700; }
+    .subbar p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .mobile-settings-btn { display: none; }
+
+    .chat-scroll { flex: 1; overflow-y: auto; padding: 18px 16px; }
+    .chat-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .row-ai { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 90%; }
+    .row-user { display: flex; justify-content: flex-end; }
+    .bubble-ai { background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 15px; line-height: 1.6; width: 100%; }
+    .bubble-user { background: var(--primary); color: #fff; border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 15px; line-height: 1.55; max-width: 82%; white-space: pre-wrap; }
+    .translation { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 13px; color: #475569; }
+    .actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { border: none; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px; }
+    .chip-btn:hover { background: #e2e8f0; }
+    .chip-btn.playing { background: var(--primary); color: #fff; }
+    .feedback-card { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.55; width: 100%; }
+    .feedback-card strong { color: #92400e; }
+    .phrase-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; }
+    .phrase-row b { color: var(--text); }
+    .phrase-row small { color: var(--muted); }
+    .sample-box { width: 100%; background: var(--ok-soft); border: 1px solid #a7f3d0; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #064e3b; line-height: 1.5; }
+    .sample-box .sample-head { font-size: 11.5px; font-weight: 700; color: var(--ok); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .dock { background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); flex-shrink: 0; }
+    .dock-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .rec-panel { background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; display: none; flex-direction: column; gap: 8px; }
+    .rec-panel.show { display: flex; }
+    .rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .rec-status { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #991b1b; }
+    .rec-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--danger); animation: blink 1.1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+    .rec-btns { display: flex; gap: 6px; }
+    .btn-cancel { border: 1px solid #fecaca; background: #fff; color: #991b1b; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; }
+    .btn-finish { border: none; background: var(--danger); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; }
+    .rec-text { font-size: 13px; color: #1e293b; line-height: 1.5; max-height: 90px; overflow-y: auto; }
+
+    .controls-row { display: flex; align-items: center; gap: 8px; }
+    .mic-btn { width: 50px; height: 50px; border-radius: 999px; border: none; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
+    .mic-btn:hover { background: var(--primary-hover); }
+    .mic-btn.recording { background: var(--danger); }
+    .text-form { flex: 1; display: flex; gap: 8px; min-width: 0; }
+    .text-input { flex: 1; min-width: 0; height: 48px; border-radius: 12px; border: 1px solid transparent; background: #f1f5f9; padding: 0 14px; font-size: 14px; outline: none; }
+    .text-input:focus { background: #fff; border-color: var(--primary); }
+    .send-btn { height: 48px; border: none; border-radius: 12px; background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 600; padding: 0 16px; white-space: nowrap; }
+    .send-btn:hover { background: var(--primary); }
+
+    .panel-view { flex: 1; overflow-y: auto; padding: 24px 16px; }
+    .panel-inner { max-width: 760px; margin: 0 auto; }
+    .panel-inner h1 { font-size: 20px; margin-bottom: 4px; }
+    .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .list-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .list-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #f1f5f9; }
+    .list-row:last-child { border-bottom: none; }
+    .empty { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14px; }
+    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 500; padding: 9px 16px; border-radius: 10px; z-index: 60; display: none; max-width: 90vw; }
+    .toast.show { display: block; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.4); z-index: 50; display: none; align-items: flex-end; }
+    .drawer-backdrop.show { display: flex; }
+    .drawer { background: var(--surface); width: 100%; max-height: 82vh; border-radius: 20px 20px 0 0; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      aside { display: none; }
+      .mobile-settings-btn { display: inline-flex; align-items: center; }
+      .brand { font-size: 14px; }
+      .tab-btn { padding: 6px 8px; font-size: 12px; }
+      .row-ai { max-width: 96%; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand display">Speaking Practice</div>
+    <nav class="tabs" aria-label="Menu">
+      <button class="tab-btn active" data-tab="practice" onclick="switchTab('practice')">Latihan</button>
+      <button class="tab-btn" data-tab="history" onclick="switchTab('history')">Riwayat</button>
+      <button class="tab-btn" data-tab="vocab" onclick="switchTab('vocab')">Kosakata</button>
+    </nav>
+    <button class="btn-ghost" onclick="resetSession()">Baru</button>
+  </header>
+
+  <div class="layout" id="viewPractice">
+    <aside id="desktopSidebar"></aside>
+
+    <section class="stage">
+      <div class="subbar">
+        <div style="min-width:0">
+          <h1 id="scenarioTitle">Junior Front-End Interview</h1>
+          <p id="sessionStatus">Pertanyaan 1 dari 12 · Mode latihan pribadi offline</p>
+        </div>
+        <button class="btn-ghost mobile-settings-btn" onclick="openDrawer()">Topik</button>
+      </div>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-inner" id="chatInner"></div>
+      </div>
+
+      <div class="dock">
+        <div class="dock-inner">
+          <div class="rec-panel" id="recPanel">
+            <div class="rec-top">
+              <div class="rec-status">
+                <span class="rec-dot"></span>
+                <span>Merekam bicara panjang</span>
+                <span class="mono" id="recTimer">· 00:00</span>
+              </div>
+              <div class="rec-btns">
+                <button type="button" class="btn-cancel" onclick="cancelRecording()">Batal</button>
+                <button type="button" class="btn-finish" onclick="finishRecording()">Selesai &amp; Kirim</button>
+              </div>
+            </div>
+            <div class="rec-text" id="recText">Silakan bicara santai. Anda boleh jeda berpikir — mikrofon tetap aktif sampai Anda menekan Selesai &amp; Kirim.</div>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" id="micBtn" class="mic-btn" onclick="toggleMic()" title="Mulai / Selesai bicara" aria-label="Mikrofon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
+            <form class="text-form" onsubmit="handleTextSubmit(event)">
+              <input id="textInput" class="text-input" type="text" autocomplete="off" placeholder="Atau ketik jawaban bahasa Inggris..." />
+              <button class="send-btn" type="submit">Kirim</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel-view hidden" id="viewHistory">
+    <div class="panel-inner">
+      <h1 class="display">Riwayat Latihan</h1>
+      <p class="panel-sub">Tersimpan otomatis di browser perangkat ini.</p>
+      <div id="historyContent"></div>
+    </div>
+  </div>
+
+  <div class="panel-view hidden" id="viewVocab">
+    <div class="panel-inner">
+      <h1 class="display">Buku Kosakata</h1>
+      <p class="panel-sub">Frasa penting yang Anda simpan untuk dipelajari ulang.</p>
+      <div id="vocabContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()">
+  <div class="drawer" onclick="event.stopPropagation()" id="mobileDrawer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
 const SCENARIOS = [
   {
     id: 'frontend_interview',
@@ -77,5 +295,551 @@ const SCENARIOS = [
         phrases: [{ p: "handle code reviews", m: "menjalankan ulasan kode" }, { p: "mentoring for junior developers", m: "bimbingan untuk developer junior" }]
       }
     ]
+  },
+  {
+    id: 'free_talk',
+    title: 'Free Talk (Obrolan Santai)',
+    desc: 'Topik ringan seputar hobi, coding, dan keseharian.',
+    turns: [
+      {
+        q: "Hi there! How is your day going so far, and what do you enjoy doing when you are not coding?",
+        id: "Halo! Bagaimana harimu sejauh ini, dan apa yang kamu suka lakukan saat tidak sedang ngoding?",
+        sample: "My day has been pretty good so far. When I'm not coding, I enjoy reading, listening to music, and spending time with my family.",
+        phrases: [{ p: "pretty good", m: "cukup baik" }, { p: "spending time with", m: "menghabiskan waktu bersama" }]
+      },
+      {
+        q: "What new front-end tool or framework are you most excited to learn this year?",
+        id: "Alat atau framework front-end baru apa yang paling ingin kamu pelajari tahun ini?",
+        sample: "I'm excited to get better at TypeScript and accessibility so I can write safer, more reliable front-end code.",
+        phrases: [{ p: "more reliable", m: "lebih andal" }]
+      },
+      {
+        q: "What is one daily habit that helps you stay focused while learning programming?",
+        id: "Apa satu kebiasaan harian yang membantu kamu tetap fokus saat belajar pemrograman?",
+        sample: "I try to practice coding for at least one hour every morning without distractions and write down what I learned.",
+        phrases: [{ p: "without distractions", m: "tanpa gangguan" }]
+      }
+    ]
   }
 ];
+
+const GRAMMAR_RULES = [
+  { re: /\bi very like\b/i, tip: 'Gunakan "I really like" daripada "I very like".' },
+  { re: /\bi am agree\b/i, tip: 'Cukup ucapkan "I agree" (tanpa "am").' },
+  { re: /\bmore better\b/i, tip: 'Cukup gunakan "better" atau "much better".' },
+  { re: /\byesterday i go\b/i, tip: 'Untuk masa lalu (yesterday), gunakan "went".' },
+  { re: /\bpeople is\b/i, tip: 'Kata "people" jamak, gunakan "people are".' },
+  { re: /\bexplain me\b/i, tip: 'Lebih natural menggunakan "explain to me".' },
+  { re: /\bdepend of\b/i, tip: 'Preposisi yang tepat adalah "depend on".' },
+  { re: /\bdiscuss about\b/i, tip: 'Kata "discuss" tidak perlu "about".' }
+];
+
+const STORE_SESSIONS = 'fe_interview_sessions_v1';
+const STORE_VOCAB = 'fe_interview_vocab_v1';
+
+let state = {
+  scenarioId: 'frontend_interview',
+  turnIndex: 0,
+  speechRate: 1.0,
+  messages: [],
+  sessionId: 's_' + Date.now(),
+  sessions: [],
+  vocab: []
+};
+
+try {
+  state.sessions = JSON.parse(localStorage.getItem(STORE_SESSIONS) || '[]');
+  state.vocab = JSON.parse(localStorage.getItem(STORE_VOCAB) || '[]');
+} catch (e) {}
+
+let recognition = null;
+let userStopped = false;
+let cancelled = false;
+let committed = '';
+let cycleFinal = '';
+let cycleInterim = '';
+let restartTimer = null;
+let timerInterval = null;
+let recStartAt = 0;
+let isRecording = false;
+let currentSpeakingKey = null;
+
+function getScenario() {
+  return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORE_SESSIONS, JSON.stringify(state.sessions));
+    localStorage.setItem(STORE_VOCAB, JSON.stringify(state.vocab));
+  } catch (e) {}
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function speakText(text, key) {
+  if (!('speechSynthesis' in window)) {
+    toast('Browser tidak mendukung suara bawaan.');
+    return;
+  }
+  if (currentSpeakingKey === key) {
+    window.speechSynthesis.cancel();
+    currentSpeakingKey = null;
+    renderChat();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = state.speechRate;
+  const voices = window.speechSynthesis.getVoices();
+  const pick = voices.find(v => v.lang.startsWith('en-US') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha')))
+    || voices.find(v => v.lang.startsWith('en-'));
+  if (pick) u.voice = pick;
+  u.onstart = () => { currentSpeakingKey = key; renderChat(); };
+  u.onend = () => { currentSpeakingKey = null; renderChat(); };
+  u.onerror = () => { currentSpeakingKey = null; renderChat(); };
+  window.speechSynthesis.speak(u);
+}
+
+function analyzeAnswer(text, durationSec) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const count = words.length;
+  const notes = [];
+
+  if (count < 10) {
+    notes.push('Jawaban ' + count + ' kata — coba jelaskan dalam 2–4 kalimat agar lebih meyakinkan saat wawancara teknis.');
+  } else if (count >= 25) {
+    notes.push('Mantap! Anda berhasil berbicara ' + count + ' kata' + (durationSec > 0 ? ' dalam ' + durationSec + ' detik' : '') + '.');
+  } else {
+    notes.push('Cukup baik (' + count + ' kata). Tambahkan satu contoh proyek nyata supaya makin kuat.');
+  }
+
+  const fillers = (text.match(/\b(um|uh|er|hmm|like)\b/gi) || []).length;
+  if (fillers >= 2) {
+    notes.push('Terdeteksi ' + fillers + ' kata jeda (um/uh/like). Jeda diam 1 detik terdengar lebih tenang dan profesional.');
+  }
+
+  for (const r of GRAMMAR_RULES) {
+    if (r.re.test(text)) {
+      notes.push(r.tip);
+      break;
+    }
+  }
+  return notes.join(' ');
+}
+
+function renderSidebarHTML() {
+  return '<div><div class="section-label">Skenario Latihan</div><div class="scenario-list">' +
+    SCENARIOS.map(s =>
+      '<button type="button" class="scenario-item ' + (s.id === state.scenarioId ? 'active' : '') + '" data-action="scenario" data-id="' + s.id + '">' +
+      '<strong>' + esc(s.title) + '</strong><span>' + esc(s.desc) + '</span></button>'
+    ).join('') +
+    '</div></div>' +
+    '<div><div class="section-label">Kecepatan Suara</div><div class="seg">' +
+    '<button type="button" class="' + (state.speechRate === 1.0 ? 'active' : '') + '" data-action="rate" data-val="1">Normal · 1.0x</button>' +
+    '<button type="button" class="' + (state.speechRate < 1.0 ? 'active' : '') + '" data-action="rate" data-val="0.75">Lambat · 0.75x</button>' +
+    '</div></div>' +
+    '<div class="note-box"><b>Mode Pribadi Offline</b><br/>Berjalan penuh di GitHub Pages tanpa server. Mikrofon mendukung bicara panjang hingga 3 menit — tekan <b>Selesai &amp; Kirim</b> bila jawaban selesai.</div>';
+}
+
+function renderSidebars() {
+  const html = renderSidebarHTML();
+  document.getElementById('desktopSidebar').innerHTML = html;
+  document.getElementById('mobileDrawer').innerHTML = html;
+}
+
+function openDrawer() { document.getElementById('drawerBackdrop').classList.add('show'); }
+function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('show'); }
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('viewPractice').classList.toggle('hidden', tab !== 'practice');
+  document.getElementById('viewHistory').classList.toggle('hidden', tab !== 'history');
+  document.getElementById('viewVocab').classList.toggle('hidden', tab !== 'vocab');
+  if (tab === 'history') renderHistory();
+  if (tab === 'vocab') renderVocab();
+}
+
+function resetSession() {
+  if (isRecording) cancelRecording();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  currentSpeakingKey = null;
+  const sc = getScenario();
+  state.turnIndex = 0;
+  state.sessionId = 's_' + Date.now();
+  const first = sc.turns[0];
+  state.messages = [{
+    id: 'm_' + Date.now(),
+    role: 'ai',
+    text: first.q,
+    tr: first.id,
+    showTr: false,
+    sample: first.sample,
+    showSample: false,
+    phrases: first.phrases || []
+  }];
+  renderSidebars();
+  updateSubbar();
+  renderChat();
+}
+
+function updateSubbar() {
+  const sc = getScenario();
+  document.getElementById('scenarioTitle').textContent = sc.title;
+  const shown = Math.min(state.turnIndex + 1, sc.turns.length);
+  document.getElementById('sessionStatus').textContent = 'Pertanyaan ' + shown + ' dari ' + sc.turns.length + ' · Mode latihan pribadi offline';
+}
+
+function renderChat() {
+  const box = document.getElementById('chatInner');
+  box.innerHTML = state.messages.map((m, mi) => {
+    if (m.role === 'user') {
+      return '<div class="row-user"><div class="bubble-user">' + esc(m.text) + '</div></div>';
+    }
+    const key = 'msg_' + m.id;
+    const playing = currentSpeakingKey === key;
+    const samplePlaying = currentSpeakingKey === ('smp_' + m.id);
+    const phrasesHtml = (m.phrases || []).map((ph, pi) => {
+      const saved = state.vocab.some(v => v.p.toLowerCase() === ph.p.toLowerCase());
+      return '<div class="phrase-row">' +
+        '<div><b>' + esc(ph.p) + '</b> <small>· ' + esc(ph.m) + '</small></div>' +
+        '<div style="display:flex;gap:4px">' +
+        '<button type="button" class="chip-btn" style="padding:4px 8px" data-action="speak-phrase" data-mi="' + mi + '" data-pi="' + pi + '">Suara</button>' +
+        '<button type="button" class="chip-btn" style="padding:4px 8px;' + (saved ? 'background:#d1fae5;color:#065f46' : '') + '" data-action="save-phrase" data-mi="' + mi + '" data-pi="' + pi + '">' + (saved ? 'Tersimpan' : 'Simpan') + '</button>' +
+        '</div></div>';
+    }).join('');
+
+    return '<div class="row-ai">' +
+      (m.feedback ? '<div class="feedback-card"><strong>Evaluasi latihan:</strong> ' + esc(m.feedback) + '</div>' : '') +
+      '<div class="bubble-ai">' +
+        '<div>' + esc(m.text) + '</div>' +
+        (m.showTr && m.tr ? '<div class="translation"><strong>Arti:</strong> ' + esc(m.tr) + '</div>' : '') +
+        '<div class="actions">' +
+          '<button type="button" class="chip-btn ' + (playing ? 'playing' : '') + '" data-action="speak-msg" data-mi="' + mi + '">' + (playing ? 'Hentikan' : 'Putar Ulang') + '</button>' +
+          (m.tr ? '<button type="button" class="chip-btn" data-action="toggle-tr" data-mi="' + mi + '">' + (m.showTr ? 'Sembunyikan Arti' : 'Terjemahkan') + '</button>' : '') +
+          (m.sample ? '<button type="button" class="chip-btn" data-action="toggle-sample" data-mi="' + mi + '">' + (m.showSample ? 'Tutup Contoh' : 'Contoh Jawaban') + '</button>' : '') +
+        '</div>' +
+      '</div>' +
+      (m.showSample && m.sample
+        ? '<div class="sample-box"><div class="sample-head"><span>Contoh Jawaban Natural</span>' +
+          '<button type="button" class="chip-btn ' + (samplePlaying ? 'playing' : '') + '" style="padding:3px 8px;font-size:11px" data-action="speak-sample" data-mi="' + mi + '">' + (samplePlaying ? 'Stop' : 'Dengar') + '</button>' +
+          '</div><div>“' + esc(m.sample) + '”</div></div>'
+        : '') +
+      phrasesHtml +
+    '</div>';
+  }).join('');
+
+  const sc = document.getElementById('chatScroll');
+  setTimeout(() => { sc.scrollTop = sc.scrollHeight; }, 40);
+}
+
+// Event delegation (aman terhadap karakter kutip apa pun)
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const mi = Number(btn.dataset.mi);
+  const pi = Number(btn.dataset.pi);
+
+  if (action === 'scenario') {
+    state.scenarioId = btn.dataset.id;
+    closeDrawer();
+    resetSession();
+  } else if (action === 'rate') {
+    state.speechRate = Number(btn.dataset.val);
+    renderSidebars();
+    toast(state.speechRate < 1 ? 'Kecepatan suara: Lambat (0.75x)' : 'Kecepatan suara: Normal (1.0x)');
+  } else if (action === 'speak-msg' && state.messages[mi]) {
+    speakText(state.messages[mi].text, 'msg_' + state.messages[mi].id);
+  } else if (action === 'speak-sample' && state.messages[mi]) {
+    speakText(state.messages[mi].sample, 'smp_' + state.messages[mi].id);
+  } else if (action === 'toggle-tr' && state.messages[mi]) {
+    state.messages[mi].showTr = !state.messages[mi].showTr;
+    renderChat();
+  } else if (action === 'toggle-sample' && state.messages[mi]) {
+    state.messages[mi].showSample = !state.messages[mi].showSample;
+    renderChat();
+  } else if (action === 'speak-phrase' && state.messages[mi]?.phrases?.[pi]) {
+    const ph = state.messages[mi].phrases[pi];
+    speakText(ph.p, 'ph_' + state.messages[mi].id + '_' + pi);
+  } else if (action === 'save-phrase' && state.messages[mi]?.phrases?.[pi]) {
+    const ph = state.messages[mi].phrases[pi];
+    const norm = ph.p.toLowerCase();
+    const exists = state.vocab.some(v => v.p.toLowerCase() === norm);
+    if (exists) {
+      state.vocab = state.vocab.filter(v => v.p.toLowerCase() !== norm);
+      toast('Dihapus dari Kosakata.');
+    } else {
+      state.vocab.unshift({ id: 'v_' + Date.now() + Math.random().toString(36).slice(2,5), p: ph.p, m: ph.m, sc: getScenario().title });
+      toast('Disimpan ke Kosakata.');
+    }
+    saveStorage();
+    renderChat();
+  } else if (action === 'del-history') {
+    state.sessions = state.sessions.filter(s => s.id !== btn.dataset.id);
+    saveStorage();
+    renderHistory();
+  } else if (action === 'speak-vocab') {
+    const item = state.vocab.find(v => v.id === btn.dataset.id);
+    if (item) speakText(item.p, 'voc_' + item.id);
+  } else if (action === 'del-vocab') {
+    state.vocab = state.vocab.filter(v => v.id !== btn.dataset.id);
+    saveStorage();
+    renderVocab();
+  }
+});
+
+function submitUserAnswer(text, durationSec) {
+  const clean = (text || '').trim();
+  if (!clean) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const sc = getScenario();
+
+  state.messages.push({ id: 'u_' + Date.now(), role: 'user', text: clean });
+  const feedback = analyzeAnswer(clean, durationSec || 0);
+
+  state.turnIndex += 1;
+  if (state.turnIndex < sc.turns.length) {
+    const next = sc.turns[state.turnIndex];
+    const aiMsg = {
+      id: 'a_' + (Date.now() + 1),
+      role: 'ai',
+      text: next.q,
+      tr: next.id,
+      showTr: false,
+      sample: next.sample,
+      showSample: false,
+      phrases: next.phrases || [],
+      feedback
+    };
+    state.messages.push(aiMsg);
+    speakText(aiMsg.text, 'msg_' + aiMsg.id);
+  } else {
+    state.messages.push({
+      id: 'done_' + Date.now(),
+      role: 'ai',
+      text: "Great job finishing this full Junior Front-End interview session! Click 'Baru' anytime to practice again.",
+      tr: "Kerja bagus telah menyelesaikan seluruh sesi wawancara Junior Front-End! Klik 'Baru' kapan saja untuk mengulang.",
+      showTr: true,
+      feedback
+    });
+  }
+
+  const turnsDone = state.messages.filter(m => m.role === 'user').length;
+  const entry = {
+    id: state.sessionId,
+    title: sc.title,
+    turns: turnsDone,
+    date: new Date().toLocaleString('id-ID'),
+    lastText: clean
+  };
+  state.sessions = [entry, ...state.sessions.filter(s => s.id !== state.sessionId)].slice(0, 30);
+  saveStorage();
+  updateSubbar();
+  renderChat();
+}
+
+function handleTextSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('textInput');
+  const val = input.value;
+  input.value = '';
+  submitUserAnswer(val, 0);
+}
+
+// Mode mikrofon bicara panjang (continuous + auto-restart)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function formatSec(s) {
+  return '· ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function updateMicUI() {
+  document.getElementById('recPanel').classList.toggle('show', isRecording);
+  document.getElementById('micBtn').classList.toggle('recording', isRecording);
+}
+
+function startTimer() {
+  recStartAt = Date.now();
+  document.getElementById('recTimer').textContent = '· 00:00';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const secs = Math.floor((Date.now() - recStartAt) / 1000);
+    document.getElementById('recTimer').textContent = formatSec(secs);
+    if (secs >= 180) finishRecording();
+  }, 500);
+}
+
+function combinedText() {
+  return [committed.trim(), cycleFinal.trim(), cycleInterim.trim()].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function runCycle(isRestart) {
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.continuous = true;
+  rec.interimResults = true;
+  recognition = rec;
+  cycleFinal = '';
+  cycleInterim = '';
+
+  rec.onstart = () => {
+    if (!isRestart) {
+      isRecording = true;
+      updateMicUI();
+      startTimer();
+    }
+  };
+
+  rec.onresult = (event) => {
+    let f = '', im = '';
+    for (let i = 0; i < event.results.length; i++) {
+      const t = (event.results[i][0] && event.results[i][0].transcript) || '';
+      if (event.results[i].isFinal) f += (f ? ' ' : '') + t.trim();
+      else im += (im ? ' ' : '') + t.trim();
+    }
+    cycleFinal = f;
+    cycleInterim = im;
+    const all = combinedText();
+    document.getElementById('recText').textContent = all || 'Silakan bicara santai. Anda boleh jeda berpikir...';
+  };
+
+  rec.onerror = (ev) => {
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+      userStopped = true;
+      isRecording = false;
+      clearInterval(timerInterval);
+      updateMicUI();
+      toast('Izin mikrofon ditolak oleh browser.');
+    }
+  };
+
+  rec.onend = () => {
+    recognition = null;
+    if (cancelled) {
+      clearInterval(timerInterval);
+      isRecording = false;
+      cancelled = false;
+      committed = ''; cycleFinal = ''; cycleInterim = '';
+      updateMicUI();
+      return;
+    }
+    const piece = [cycleFinal.trim(), cycleInterim.trim()].filter(Boolean).join(' ').trim();
+    if (piece) committed = [committed.trim(), piece].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    cycleFinal = ''; cycleInterim = '';
+
+    if (!userStopped) {
+      restartTimer = setTimeout(() => { if (!userStopped && !cancelled) runCycle(true); }, 180);
+      return;
+    }
+
+    clearInterval(timerInterval);
+    const secs = Math.floor((Date.now() - recStartAt) / 1000);
+    const finalAns = committed.trim();
+    committed = '';
+    isRecording = false;
+    updateMicUI();
+    if (finalAns) submitUserAnswer(finalAns, secs);
+  };
+
+  try { rec.start(); } catch (e) {}
+}
+
+function toggleMic() {
+  if (!SR) {
+    toast('Browser ini belum mendukung mikrofon otomatis. Gunakan Chrome di Android/PC.');
+    return;
+  }
+  if (isRecording) { finishRecording(); return; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  userStopped = false;
+  cancelled = false;
+  committed = '';
+  document.getElementById('recText').textContent = 'Silakan bicara santai. Anda boleh jeda berpikir — mikrofon tetap aktif sampai Anda menekan Selesai & Kirim.';
+  runCycle(false);
+}
+
+function finishRecording() {
+  userStopped = true;
+  clearTimeout(restartTimer);
+  if (recognition) {
+    try { recognition.stop(); } catch (e) {}
+  } else if (isRecording) {
+    clearInterval(timerInterval);
+    const secs = Math.floor((Date.now() - recStartAt) / 1000);
+    const finalAns = combinedText();
+    committed = ''; cycleFinal = ''; cycleInterim = '';
+    isRecording = false;
+    updateMicUI();
+    if (finalAns) submitUserAnswer(finalAns, secs);
+  }
+}
+
+function cancelRecording() {
+  userStopped = true;
+  cancelled = true;
+  clearTimeout(restartTimer);
+  clearInterval(timerInterval);
+  if (recognition) {
+    try { recognition.abort(); } catch (e) {}
+    recognition = null;
+  }
+  committed = ''; cycleFinal = ''; cycleInterim = '';
+  isRecording = false;
+  updateMicUI();
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyContent');
+  if (!state.sessions.length) {
+    el.innerHTML = '<div class="list-card empty">Belum ada riwayat sesi latihan.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="list-card">' + state.sessions.map(s =>
+    '<div class="list-row">' +
+      '<div style="min-width:0;flex:1">' +
+        '<strong style="font-size:14px">' + esc(s.title) + '</strong>' +
+        '<div style="font-size:12px;color:var(--muted);margin-top:2px">' + s.turns + ' jawaban · ' + esc(s.date) + '</div>' +
+        '<div style="font-size:12.5px;color:#475569;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">“' + esc(s.lastText) + '”</div>' +
+      '</div>' +
+      '<button type="button" class="btn-ghost" data-action="del-history" data-id="' + s.id + '">Hapus</button>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function renderVocab() {
+  const el = document.getElementById('vocabContent');
+  if (!state.vocab.length) {
+    el.innerHTML = '<div class="list-card empty">Belum ada frasa yang disimpan.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="list-card">' + state.vocab.map(v =>
+    '<div class="list-row">' +
+      '<div style="min-width:0;flex:1">' +
+        '<strong style="font-size:14px">' + esc(v.p) + '</strong>' +
+        '<div style="font-size:13px;color:#334155;margin-top:2px">' + esc(v.m) + '</div>' +
+        '<div style="font-size:11.5px;color:var(--muted);margin-top:4px">' + esc(v.sc) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-shrink:0">' +
+        '<button type="button" class="chip-btn" data-action="speak-vocab" data-id="' + v.id + '">Suara</button>' +
+        '<button type="button" class="btn-ghost" data-action="del-vocab" data-id="' + v.id + '">Hapus</button>' +
+      '</div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+resetSession();
+</script>
+</body>
+</html>
