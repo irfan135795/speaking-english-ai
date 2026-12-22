@@ -1,0 +1,81 @@
+const SCENARIOS = [
+  {
+    id: 'frontend_interview',
+    title: 'Junior Front-End Interview',
+    desc: '12 pertanyaan HR & teknis khusus Junior Front-End Developer.',
+    turns: [
+      {
+        q: "Hi! Thanks for joining today's interview for our Junior Front-End Developer role. Could you introduce yourself and tell me what made you interested in front-end development?",
+        id: "Halo! Terima kasih sudah hadir di wawancara Junior Front-End Developer. Bisa perkenalkan diri Anda dan apa yang membuat Anda tertarik di front-end development?",
+        sample: "Hi, thank you for having me. I'm a junior front-end developer focusing on HTML, CSS, JavaScript, and React. I enjoy front-end because I love turning designs into clean, interactive web experiences that users can actually feel.",
+        phrases: [{ p: "turning designs into interactive web experiences", m: "mengubah desain menjadi web interaktif" }, { p: "focusing on", m: "berfokus pada" }]
+      },
+      {
+        q: "Walk me through one front-end project you built recently. What was your role, what stack did you use, and what challenge did you face?",
+        id: "Ceritakan satu proyek front-end yang baru Anda buat. Apa peran Anda, teknologi yang dipakai, dan tantangan yang dihadapi?",
+        sample: "I recently built a responsive web app using React and Tailwind CSS that fetches data from a REST API. My biggest challenge was handling loading and error states cleanly, which I solved by organizing reusable components.",
+        phrases: [{ p: "reusable components", m: "komponen yang bisa dipakai ulang" }, { p: "loading and error states", m: "kondisi memuat dan error" }]
+      },
+      {
+        q: "What is semantic HTML, and why does it matter for a web application?",
+        id: "Apa itu semantic HTML, dan mengapa penting untuk sebuah aplikasi web?",
+        sample: "Semantic HTML means using meaningful tags like header, main, nav, and footer instead of only div elements. It improves accessibility for screen readers, helps SEO, and makes the code much easier for teammates to read.",
+        phrases: [{ p: "screen readers", m: "pembaca layar (aksesibilitas)" }, { p: "easier for teammates to read", m: "lebih mudah dibaca tim" }]
+      },
+      {
+        q: "How do you decide when to use CSS Flexbox versus CSS Grid, and how do you make layouts responsive?",
+        id: "Bagaimana Anda menentukan kapan memakai CSS Flexbox dibanding Grid, dan bagaimana membuat layout responsif?",
+        sample: "I use Flexbox for one-dimensional layouts like a navbar or button row, and Grid for two-dimensional layouts like card galleries or dashboards. For responsiveness, I follow a mobile-first approach using relative units and media queries.",
+        phrases: [{ p: "mobile-first approach", m: "pendekatan desain dari layar ponsel dulu" }, { p: "one-dimensional layouts", m: "tata letak satu arah" }]
+      },
+      {
+        q: "Can you explain the difference between var, let, and const in JavaScript?",
+        id: "Bisa jelaskan perbedaan antara var, let, dan const di JavaScript?",
+        sample: "Let and const are block-scoped, while var is function-scoped and can cause unexpected bugs because of hoisting. I default to const for values that should not be reassigned, and use let only when a variable needs to change.",
+        phrases: [{ p: "block-scoped", m: "terbatas pada blok kode" }, { p: "default to const", m: "utamakan memakai const" }]
+      },
+      {
+        q: "How do you handle asynchronous data fetching in JavaScript, such as calling a REST API?",
+        id: "Bagaimana cara Anda menangani pengambilan data asynchronous di JavaScript, seperti memanggil REST API?",
+        sample: "I usually use async and await with the fetch API inside a try-catch block. That makes asynchronous code easier to read, and lets me handle failed requests gracefully by showing a clear message to the user.",
+        phrases: [{ p: "try-catch block", m: "blok penanganan error try-catch" }, { p: "handle failed requests gracefully", m: "menangani kegagalan request dengan rapi" }]
+      },
+      {
+        q: "In React, what is the difference between props and state? Give a simple example.",
+        id: "Di React, apa perbedaan antara props dan state? Berikan contoh sederhana.",
+        sample: "Props are read-only data passed down from a parent component, while state is mutable data managed inside a component that triggers a re-render when updated. For example, a button label could be a prop, while a counter value is state.",
+        phrases: [{ p: "triggers a re-render", m: "memicu render ulang" }, { p: "passed down from a parent", m: "diteruskan dari komponen induk" }]
+      },
+      {
+        q: "How do you typically use useEffect in React, and what common mistake do you try to avoid?",
+        id: "Bagaimana Anda biasanya memakai useEffect di React, dan kesalahan umum apa yang Anda hindari?",
+        sample: "I use useEffect for side effects like fetching data, listening to window events, or syncing with localStorage. I always double-check the dependency array and clean up listeners to avoid infinite loops or memory leaks.",
+        phrases: [{ p: "dependency array", m: "daftar dependensi" }, { p: "memory leaks", m: "kebocoran memori" }]
+      },
+      {
+        q: "Suppose a button looks broken on mobile Safari or an API call returns unexpected data. How do you debug it?",
+        id: "Misalnya sebuah tombol tampak rusak di Safari ponsel atau API mengembalikan data tidak sesuai. Bagaimana cara Anda melakukan debugging?",
+        sample: "First, I reproduce the issue and inspect the element styles and console errors in browser DevTools. For API issues, I check the Network tab to inspect the request payload, status code, and response JSON before fixing the root cause.",
+        phrases: [{ p: "reproduce the issue", m: "mereproduksi masalahnya" }, { p: "root cause", m: "akar penyebab masalah" }]
+      },
+      {
+        q: "How do you collaborate with designers and back-end developers using Git in a team?",
+        id: "Bagaimana Anda berkolaborasi dengan desainer dan developer back-end menggunakan Git di dalam tim?",
+        sample: "I create a separate feature branch for each task, write clear commit messages, and open a pull request for code review before merging. With designers and back-end engineers, I clarify edge cases and API contracts early.",
+        phrases: [{ p: "feature branch", m: "branch khusus fitur" }, { p: "pull request for code review", m: "pull request untuk ulasan kode" }]
+      },
+      {
+        q: "What are two simple things you do to improve front-end performance and user experience?",
+        id: "Sebutkan dua hal sederhana yang Anda lakukan untuk meningkatkan performa front-end dan pengalaman pengguna.",
+        sample: "I optimize and lazy-load images so the initial page loads faster, and I avoid unnecessary re-renders or heavy third-party libraries. I also make sure buttons and forms have clear loading feedback and keyboard focus states.",
+        phrases: [{ p: "lazy-load images", m: "memuat gambar saat dibutuhkan" }, { p: "keyboard focus states", m: "indikator fokus saat pakai keyboard" }]
+      },
+      {
+        q: "That wraps up our technical questions! Do you have any questions for me about our engineering team or this role?",
+        id: "Itu menutup pertanyaan teknis kita! Apakah Anda punya pertanyaan untuk saya mengenai tim engineering atau posisi ini?",
+        sample: "Yes, thank you. How does the team usually handle code reviews and mentoring for junior developers, and what front-end projects would I work on first?",
+        phrases: [{ p: "handle code reviews", m: "menjalankan ulasan kode" }, { p: "mentoring for junior developers", m: "bimbingan untuk developer junior" }]
+      }
+    ]
+  }
+];
